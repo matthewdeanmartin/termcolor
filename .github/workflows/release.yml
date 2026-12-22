@@ -41,7 +41,7 @@ jobs:
       - name: Verify tag, source, lockfile and builds agree
         env:
           TAG: ${{ github.event.release.tag_name }}
-        run: uvx --no-build --python 3.14 --from keepachangelog-manager-fork==6.11.1 kaclm release-verify --tag "$TAG" --dist dist
+        run: uvx --no-build --python 3.14 --from keepachangelog-manager-fork==6.12.0 kaclm release-verify --tag "$TAG" --dist dist
       - name: Validate distribution metadata
         run: uvx --from 'twine>=7' twine check --strict dist/*
       - name: Check built distributions

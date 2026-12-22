@@ -54,7 +54,7 @@ jobs:
           VERSION: ${{ inputs.version }}
           ABANDON: ${{ inputs.allow_unpublished && '--allow-unpublished' || '' }}
         run: >-
-          uvx --no-build --python 3.14 --from keepachangelog-manager-fork==6.11.1 kaclm release-bump --version "$VERSION" --base main
+          uvx --no-build --python 3.14 --from keepachangelog-manager-fork==6.12.0 kaclm release-bump --version "$VERSION" --base main
           --check-pypi termcolor-whl --no-skip-ci --github-output --yes ${ABANDON:+"$ABANDON"}
 
   check:
@@ -77,7 +77,7 @@ jobs:
       - name: Verify versions agree
         env:
           VERSION: ${{ needs.bump.outputs.version }}
-        run: uvx --no-build --python 3.14 --from keepachangelog-manager-fork==6.11.1 kaclm release-verify --version "$VERSION" --dist dist
+        run: uvx --no-build --python 3.14 --from keepachangelog-manager-fork==6.12.0 kaclm release-verify --version "$VERSION" --dist dist
       - name: Validate distribution metadata
         run: uvx --from 'twine>=7' twine check --strict dist/*
       - name: Check built distributions
@@ -117,7 +117,7 @@ jobs:
           BRANCH: ${{ needs.bump.outputs.branch }}
           VERSION: ${{ needs.bump.outputs.version }}
         run: >-
-          uvx --no-build --python 3.14 --from keepachangelog-manager-fork==6.11.1 kaclm github-pr --repository "$GITHUB_REPOSITORY"
+          uvx --no-build --python 3.14 --from keepachangelog-manager-fork==6.12.0 kaclm github-pr --repository "$GITHUB_REPOSITORY"
           --head "$BRANCH" --base main --no-skip-ci
           --title "chore: release $VERSION"
           --body "Bumps to $VERSION; tests and builds passed in Prepare Release, so checks waiting for approval here are optional. After merging, publish the draft GitHub release to tag this version and upload it."
